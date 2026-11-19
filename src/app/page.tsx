@@ -1,4 +1,4 @@
-export default function Home() {
+﻿export default function Home() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center px-6 py-24 text-center">
       <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl">
@@ -8,7 +8,7 @@ export default function Home() {
         Something new is coming soon.
       </p>
       <footer className="mt-24 text-sm text-zinc-500">
-        &copy; {new Date().getFullYear()} shaolin.com
+        &copy; 2026 shaolin.com
       </footer>
     </main>
   );
