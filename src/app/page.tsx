@@ -12,7 +12,7 @@ export default function Home() {
       {/* Hero: the landscape sits under the header. On large screens the
           text floats over it; on smaller screens it follows below. */}
       <section className="relative isolate -mt-19">
-        <div className="relative h-[52svh] min-h-80 max-h-[540px] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
+        <div className="relative h-[44svh] min-h-72 max-h-[480px] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
           <Landscape className="absolute inset-0 size-full" />
           {/* A wash behind the text column (large screens), and a fade into the page. */}
           <div
@@ -22,12 +22,9 @@ export default function Home() {
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-b from-transparent to-background" />
         </div>
 
-        <div className="relative mx-auto -mt-12 w-full max-w-6xl px-6 pb-14 lg:mt-0 lg:flex lg:min-h-[max(640px,88svh)] lg:items-center lg:pb-28 lg:pt-28">
+        <div className="relative mx-auto -mt-12 w-full max-w-6xl px-6 pb-10 lg:mt-0 lg:flex lg:min-h-[max(520px,66svh)] lg:items-center lg:pb-14 lg:pt-24">
           <div className="max-w-xl">
-            <p className="text-xs font-medium uppercase tracking-[0.3em] text-accent">
-              Chan · Tao · The Middle Way
-            </p>
-            <h1 className="mt-5 font-display font-semibold tracking-tight">
+            <h1 className="font-display font-semibold tracking-tight">
               <span className="block text-3xl text-foreground/75 sm:text-4xl">Welcome to</span>
               <span className="mt-1 block text-6xl leading-none sm:text-7xl lg:text-8xl">shaolin.com</span>
             </h1>
@@ -37,17 +34,6 @@ export default function Home() {
               for its old companion, the Tao – with one quote a day from the Chan masters and the Taoist
               sages.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a href="#quote" className={`${button} bg-accent text-accent-ink hover:brightness-110`}>
-                Today’s quote <span aria-hidden>↓</span>
-              </a>
-              <Link
-                href="/contact"
-                className={`${button} text-foreground ring-1 ring-card-border hover:bg-foreground/[0.05]`}
-              >
-                Contact us
-              </Link>
-            </div>
           </div>
         </div>
       </section>

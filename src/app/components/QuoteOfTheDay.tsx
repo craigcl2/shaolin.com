@@ -53,13 +53,10 @@ function QuoteCard({ quote, label }: { quote: Quote; label: string }) {
         {quote.tradition === "Taoism" ? "道" : "禪"}
       </span>
 
-      <header className="relative flex flex-wrap items-center gap-x-4 gap-y-2">
+      <header className="relative">
         <h2 id="quote-heading" className="text-[11px] font-medium uppercase tracking-[0.25em] text-accent">
           Quote of the day · {label}
         </h2>
-        <span className="rounded-full border border-card-border px-3 py-0.5 text-xs text-muted">
-          {quote.tradition === "Taoism" ? "Taoism" : "Chan Buddhism"}
-        </span>
       </header>
 
       {quote.context ? (
