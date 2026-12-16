@@ -34,12 +34,29 @@ It checks the count, unique ids, that Taoism and Chan alternate, and the punctua
 
 ## Contact form
 
-Messages are sent with [Resend](https://resend.com). Until these environment variables are set in Vercel (Settings → Environment Variables, then redeploy), the form shows as "not switched on yet":
+The form's Server Action (`src/app/contact/actions.ts`) checks the message and passes it to a small Cloudflare Worker in `worker/`, which emails it to you through Cloudflare Email Routing – the same way dragonclawgaming.com does. The email comes from `website@shaolin.com` with the visitor's address as Reply-To, so replying answers them. Your address is never in the page or this repository: it is a Worker secret.
 
-| Variable | Value |
-|---|---|
-| `RESEND_API_KEY` | API key from resend.com |
-| `CONTACT_TO_EMAIL` | Where messages should arrive |
-| `CONTACT_FROM_EMAIL` | Optional. A sender such as `shaolin.com <hello@shaolin.com>` once the domain is verified in Resend. Without it, Resend's test sender is used, which only delivers to the Resend account's own email address. |
+The site and the Worker share a password, so nobody else can use the Worker to send email. Until the site has both settings below, the form shows as "not switched on yet".
 
-For local testing, put the same variables in `.env.local` (git-ignored).
+### Setting up, once
+
+1. **Turn on Email Routing for shaolin.com.** Cloudflare dashboard → shaolin.com → **Email** → **Email Routing** → turn it on; it adds the DNS records it needs.
+2. **Check your inbox is a verified destination** on the **Destination addresses** tab (it is shared across your Cloudflare account, so the one used for dragonclawgaming.com already counts).
+3. **Publish the Worker** (from `worker/`, after `npm install`): `npm run deploy`. Note the `workers.dev` address it prints.
+4. **Give the Worker its secrets** (each command asks for the value):
+   - `npx wrangler secret put CONTACT_TO` – the verified inbox
+   - `npx wrangler secret put CONTACT_TOKEN` – a long random password
+5. **Give the site the matching settings** in Vercel → Settings → Environment Variables, then redeploy:
+
+   | Variable | Value |
+   |---|---|
+   | `CONTACT_WORKER_URL` | the Worker's `workers.dev` address |
+   | `CONTACT_WORKER_TOKEN` | the same password as `CONTACT_TOKEN` |
+
+6. Send yourself a test message from the live site. The Worker's logs, including failed sends, are under Workers & Pages → shaolin-contact → Logs.
+
+### Trying it locally
+
+Run the Worker with `npm run dev` in `worker/` (it reads `CONTACT_TO` and `CONTACT_TOKEN` from `worker/.dev.vars`, not committed; any address works). Nothing is emailed locally: each message is saved as an `.eml` file under `worker/.wrangler/tmp/email/`. Point the site at it in `.env.local` (not committed) with `CONTACT_WORKER_URL=http://localhost:8787` and the same token, then `npm run dev` in the main folder.
+
+The Worker isn't deployed by pushing to GitHub – after changing `worker/`, run `npm run deploy` there.

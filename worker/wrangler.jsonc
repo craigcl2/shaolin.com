@@ -1,0 +1,11 @@
+{
+  // The email-sending Worker for the shaolin.com contact form (see index.js).
+  "name": "shaolin-contact",
+  "main": "index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Sends through Email Routing. The recipient is the CONTACT_TO secret.
+  "send_email": [{ "name": "MAILER" }],
+  "vars": { "CONTACT_FROM": "website@shaolin.com" },
+  "observability": { "enabled": true }
+}

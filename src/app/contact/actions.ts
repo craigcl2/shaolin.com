@@ -40,29 +40,27 @@ export async function sendMessage(_previous: ContactState, formData: FormData): 
     };
   }
 
-  const name = values.name.replace(/\s+/g, " ");
+  // Hand the message to the email Worker (worker/index.js).
   try {
-    const response = await fetch("https://api.resend.com/emails", {
+    const response = await fetch(config.url, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${config.apiKey}`,
+        Authorization: `Bearer ${config.token}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: config.from,
-        to: [config.to],
-        reply_to: values.email,
-        subject: `shaolin.com: message from ${name}`,
-        text: `${values.message}\n\n– ${name} <${values.email}>\n\nSent from the contact form on shaolin.com`,
+        name: values.name.replace(/\s+/g, " "),
+        email: values.email,
+        message: values.message,
       }),
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) {
-      console.error(`Contact form: Resend answered ${response.status}`);
+      console.error(`Contact form: the email Worker answered ${response.status}`);
       return { status: "error", message: FAILED, values };
     }
   } catch (error) {
-    console.error("Contact form: could not reach Resend", error);
+    console.error("Contact form: could not reach the email Worker", error);
     return { status: "error", message: FAILED, values };
   }
 
