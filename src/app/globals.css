@@ -23,6 +23,10 @@
   --mist: #f2ede2;
   --bird: #4a453e;
   --star: transparent;
+  --temple-wall: #a9533d;
+  --temple-door: #3d3933;
+  --plaque: #2c2723;
+  --gold: #c9a04a;
 
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.11 0 0 0 0 0.08 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color-scheme: light;
@@ -49,6 +53,10 @@
     --mist: #1b2030;
     --bird: #8d8a84;
     --star: rgba(236, 227, 203, 0.75);
+    --temple-wall: #3b2529;
+    --temple-door: #e4b465; /* lamplight in the doorways */
+    --plaque: #0f0d0e;
+    --gold: #a98a45;
 
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.92 0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     color-scheme: dark;
@@ -105,6 +113,9 @@ body::after {
 .ls-ridge-2 { fill: var(--ridge-2); }
 .ls-ridge-3 { fill: var(--ridge-3); }
 .ls-ridge-4 { fill: var(--ridge-4); }
+.ls-wall { fill: var(--temple-wall); }
+.ls-door { fill: var(--temple-door); }
+.ls-plaque { fill: var(--plaque); stroke: var(--gold); stroke-width: 1; }
 .ls-branch { fill: none; stroke: var(--ridge-4); stroke-linecap: round; }
 .ls-bird { fill: none; stroke: var(--bird); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
