@@ -28,11 +28,14 @@ export default function Home() {
               <span className="block text-3xl text-foreground/75 sm:text-4xl">Welcome to</span>
               <span className="mt-1 block text-6xl leading-none sm:text-7xl lg:text-8xl">shaolin.com</span>
             </h1>
-            <p className="mt-7 text-lg leading-8 text-foreground/80">
+            <p className="mt-6 text-base leading-7 text-foreground/80 sm:mt-7 sm:text-lg sm:leading-8">
               Tradition says Chan Buddhism took root at Shaolin, at the foot of Song Mountain, where
               Bodhidharma sat facing a wall for nine years. This site is a quiet place for that teaching and
               for its old companion, the Tao – with one quote a day from the Chan masters and the Taoist
               sages.
+            </p>
+            <p className="mt-3 text-base leading-7 text-foreground/80 sm:mt-4 sm:text-lg sm:leading-8">
+              This is just the beginning – more is on the way.
             </p>
           </div>
         </div>
