@@ -116,6 +116,12 @@ body::after {
 .ls-wall { fill: var(--temple-wall); }
 .ls-door { fill: var(--temple-door); }
 .ls-plaque { fill: var(--plaque); stroke: var(--gold); stroke-width: 1; }
+/* On large screens the intro text floats over the landscape. When the window
+   is under 1280px wide or close to square, the drawing is scaled up enough
+   that the mountain gate would sit behind the text, so leave it out there. */
+@media (min-width: 1024px) and (max-width: 1279.98px), (min-width: 1024px) and (max-aspect-ratio: 4/3) {
+  .ls-gate { display: none; }
+}
 .ls-branch { fill: none; stroke: var(--ridge-4); stroke-linecap: round; }
 .ls-bird { fill: none; stroke: var(--bird); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 

@@ -162,7 +162,7 @@ export function Landscape({ className, foreground = true }: { className?: string
       />
 
       {/* Shaolin Temple and its mountain gate */}
-      <g transform="translate(998 560) scale(1.2)">
+      <g transform="translate(998 560) scale(1.2)" className="ls-gate">
         <path d={GATE.ground} className="ls-ridge-2" />
         <path d={GATE.walls} className="ls-wall" />
         <path d={GATE.door} className="ls-door" />
