@@ -46,13 +46,6 @@ function QuoteCard({ quote, label }: { quote: Quote; label: string }) {
   const indent = "pl-5 sm:pl-8";
   return (
     <article className="relative overflow-hidden rounded-[2rem] border border-card-border bg-card px-6 py-9 shadow-xl shadow-black/[0.04] backdrop-blur-sm sm:px-12 sm:py-12">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -right-4 -top-8 select-none font-cjk text-[11rem] leading-none text-foreground/[0.045] sm:-right-6 sm:-top-12 sm:text-[16rem]"
-      >
-        {quote.tradition === "Taoism" ? "道" : "禪"}
-      </span>
-
       <header className="relative">
         <h2 id="quote-heading" className="text-[11px] font-medium uppercase tracking-[0.25em] text-accent">
           Quote of the day · {label}
