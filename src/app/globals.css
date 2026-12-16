@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
+/* Palette: rice paper and ink, with a vermilion seal for accents.
+   Dark mode turns the hero into a moonlit night. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f2ede2;
+  --foreground: #221f1a;
+  --muted: #6b6458;
+  --accent: #a63a2b;
+  --accent-ink: #fff8ee;
+  --card: rgba(255, 252, 245, 0.72);
+  --card-border: rgba(34, 31, 26, 0.13);
+
+  /* Hero landscape */
+  --sky-top: #e6dac2;
+  --sky-bottom: #f2ede2;
+  --sun: #c4573f;
+  --sun-glow: #e7a07c;
+  --ridge-1: #d5cebf;
+  --ridge-2: #b4ac9c;
+  --ridge-3: #8a8375;
+  --ridge-4: #3d3933;
+  --mist: #f2ede2;
+  --bird: #4a453e;
+  --star: transparent;
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.13 0 0 0 0 0.11 0 0 0 0 0.08 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111215;
+    --foreground: #ebe5d8;
+    --muted: #a59e91;
+    --accent: #d5624c;
+    --accent-ink: #fff8ee;
+    --card: rgba(29, 30, 36, 0.74);
+    --card-border: rgba(235, 229, 216, 0.13);
+
+    --sky-top: #080a11;
+    --sky-bottom: #1b2030;
+    --sun: #ece3cb;
+    --sun-glow: #ece3cb;
+    --ridge-1: #2c3243;
+    --ridge-2: #222736;
+    --ridge-3: #181b26;
+    --ridge-4: #0c0d12;
+    --mist: #1b2030;
+    --bird: #8d8a84;
+    --star: rgba(236, 227, 203, 0.75);
+
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.92 0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant);
+  /* Chinese text uses the visitor's own serif CJK font (no download). */
+  --font-cjk: "Songti TC", "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "PMingLiU", "MingLiU", "SimSun", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Paper grain over the whole page, the landscape included, so fades into
+   the background never show a seam. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image: var(--grain);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* ── Hero landscape (components/Landscape.tsx) ───────────────────────────── */
+.ls-sky-top { stop-color: var(--sky-top); }
+.ls-sky-bottom { stop-color: var(--sky-bottom); }
+.ls-glow { stop-color: var(--sun-glow); }
+.ls-mist { stop-color: var(--mist); }
+.ls-sun { fill: var(--sun); }
+.ls-star { fill: var(--star); }
+.ls-streak { fill: var(--mist); }
+.ls-ridge-1 { fill: var(--ridge-1); }
+.ls-ridge-2 { fill: var(--ridge-2); }
+.ls-ridge-3 { fill: var(--ridge-3); }
+.ls-ridge-4 { fill: var(--ridge-4); }
+.ls-branch { fill: none; stroke: var(--ridge-4); stroke-linecap: round; }
+.ls-bird { fill: none; stroke: var(--bird); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+@keyframes mist-drift {
+  from { transform: translateX(-28px); }
+  to { transform: translateX(28px); }
+}
+
+@keyframes bird-drift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-22px, -8px); }
+}
+
+@keyframes ripple {
+  from { transform: scale(0.6); opacity: 0.55; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+
+.mist-drift { animation: mist-drift 38s ease-in-out infinite alternate; }
+.mist-drift-slow { animation: mist-drift 52s ease-in-out infinite alternate-reverse; }
+.birds { animation: bird-drift 26s ease-in-out infinite; }
+.ripple { animation: ripple 4.5s ease-out infinite; }
+.ripple-delay { animation-delay: 2.25s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mist-drift, .mist-drift-slow, .birds, .ripple { animation: none; }
+  .ripple { opacity: 0; }
 }
