@@ -4,7 +4,7 @@ import { getContactConfig } from "./config";
 import type { ContactField, ContactState } from "./state";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const THANKS = "Thank you – your message is on its way. We’ll get back to you soon.";
+const THANKS = "Thank you – your message is on its way.";
 const FAILED = "Sorry – your message couldn’t be sent just now. Please try again in a little while.";
 
 export async function sendMessage(_previous: ContactState, formData: FormData): Promise<ContactState> {
