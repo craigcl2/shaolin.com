@@ -70,9 +70,7 @@ function QuoteCard({ quote, label }: { quote: Quote; label: string }) {
         <p className={`whitespace-pre-line font-display font-medium ${textSize(quote.text)}`}>{quote.text}</p>
       </blockquote>
 
-      <p lang="zh-Hant" className={`relative mt-6 whitespace-pre-line font-cjk text-[15px] leading-8 text-muted ${indent}`}>
-        {quote.zh}
-      </p>
+      {/* The classical Chinese original (quote.zh) is kept in quotes.ts but not shown for now. */}
 
       <footer className={`relative mt-8 ${indent}`}>
         <p className="font-display text-xl font-semibold">– {quote.by}</p>
