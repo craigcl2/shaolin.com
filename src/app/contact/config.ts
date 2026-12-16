@@ -1,26 +1,20 @@
-// Contact form delivery through Resend (https://resend.com). Set these in
-// Vercel → Project → Settings → Environment Variables, then redeploy:
+// Contact form delivery: messages go to a small Cloudflare Worker
+// (worker/ in this repository), which emails them through Cloudflare Email
+// Routing. Set these in Vercel → Project → Settings → Environment Variables,
+// then redeploy:
 //
-//   RESEND_API_KEY      API key from resend.com
-//   CONTACT_TO_EMAIL    Where messages are delivered
-//   CONTACT_FROM_EMAIL  Optional sender, e.g. "shaolin.com <hello@shaolin.com>",
-//                       once shaolin.com is verified as a domain in Resend.
-//                       Without it, Resend's test sender is used, which can
-//                       only deliver to the email address of the Resend account.
+//   CONTACT_WORKER_URL    The Worker's address, e.g. https://shaolin-contact.<name>.workers.dev
+//   CONTACT_WORKER_TOKEN  Shared password; the same value as the Worker's CONTACT_TOKEN secret
 //
-// Until the first two are set, the form shows as "not switched on yet".
+// Until both are set, the form shows as "not switched on yet".
 
-export type ContactConfig = { apiKey: string; to: string; from: string };
+export type ContactConfig = { url: string; token: string };
 
 export function getContactConfig(): ContactConfig | null {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to = process.env.CONTACT_TO_EMAIL?.trim();
-  if (!apiKey || !to) return null;
-  return {
-    apiKey,
-    to,
-    from: process.env.CONTACT_FROM_EMAIL?.trim() || "shaolin.com <onboarding@resend.dev>",
-  };
+  const url = process.env.CONTACT_WORKER_URL?.trim();
+  const token = process.env.CONTACT_WORKER_TOKEN?.trim();
+  if (!url || !token) return null;
+  return { url, token };
 }
 
 export function isContactConfigured(): boolean {
