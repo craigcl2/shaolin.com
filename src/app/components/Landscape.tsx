@@ -1,9 +1,11 @@
-// Ink-wash mountain landscape: layered ridges fading into mist, pagodas on
-// two peaks, a pine on the rocks and a low sun (a moon in dark mode).
+// Ink-wash mountain landscape: Shaolin Temple on its terrace below a low sun
+// (a moon in dark mode), its mountain gate on the slope, a pagoda forest on
+// the far hill, layered ridges fading into mist and a pine on the rocks.
+// An artist's impression – no plaque text or official marks.
 // Colours come from CSS variables in globals.css.
 //
 // The drawing is 1600 × 900 and covers its box ("slice"). Anchored to the
-// right, so on narrow screens the sun, pagoda and pine stay in view. How much
+// right, so on narrow screens the sun, temple and pine stay in view. How much
 // of the top and bottom is cut depends on the box's shape, so pages fade the
 // bottom into the background themselves (a CSS overlay), not in the drawing.
 
@@ -27,13 +29,13 @@ function rect(x: number, y: number, w: number, h: number) {
   return `M${x} ${y}h${w}v${h}h${-w}Z`;
 }
 
-/** A seven-tiered pagoda standing on (0, 0), drawn upward. */
-function pagodaPath() {
+/** A tiered pagoda (stupa) standing on (0, 0), drawn upward. */
+function pagodaPath(tiers: number) {
   const parts = [rect(-19, -6, 38, 6)];
   let y = -6;
   let w = 26;
   let h = 14;
-  for (let tier = 0; tier < 7; tier++) {
+  for (let tier = 0; tier < tiers; tier++) {
     parts.push(rect(-w / 2, y - h, w, h));
     y -= h;
     const half = (w + 14) / 2;
@@ -49,7 +51,54 @@ function pagodaPath() {
   return parts.join("");
 }
 
-const PAGODA = pagodaPath();
+// The Pagoda Forest on the far hill: [x, y, scale, tiers].
+const STUPAS: [number, number, number, number][] = [
+  [916, 451, 0.24, 5], [938, 444, 0.34, 7], [955, 441, 0.2, 3],
+  [971, 437, 0.28, 5], [990, 434, 0.4, 7], [1008, 432, 0.22, 4],
+];
+
+/**
+ * A hall roof seen from the front: concave slopes, eaves that turn up at the
+ * tips and a ridge with a curled ornament at each end. The eave line is at y,
+ * the ridge h above it; w and ridge are half-widths.
+ */
+function roofPath(cx: number, y: number, w: number, h: number, ridge: number, lift: number) {
+  const left = cx - w, right = cx + w, rl = cx - ridge, rr = cx + ridge, top = y - h;
+  const pull = (w - ridge) * 0.2;
+  return (
+    `M${left} ${y - lift}Q${cx} ${y + lift} ${right} ${y - lift}` +
+    `Q${rr + pull} ${y - h * 0.3} ${rr} ${top}L${rl} ${top}Q${rl - pull} ${y - h * 0.3} ${left} ${y - lift}Z` +
+    rect(rl - 1, top - 3, ridge * 2 + 2, 3) +
+    `M${rr} ${top - 2}q5 -1 6 -9q2 6 -1 9Z` +
+    `M${rl} ${top - 2}q-5 -1 -6 -9q-2 6 1 9Z`
+  );
+}
+
+// The temple, standing on (0, 0): a double-roofed main hall flanked by two
+// smaller halls, all on a stone terrace.
+const SIDE_HALLS = [-125, 125];
+const TEMPLE = {
+  walls: [rect(-66, -40, 132, 32), rect(-52, -60, 104, 8), ...SIDE_HALLS.map((x) => rect(x - 22, -30, 44, 22))].join(""),
+  doors: [
+    ...[-48, -24, 0, 24, 48].map((x) => rect(x - 6, -32, 12, 24)),
+    ...SIDE_HALLS.map((x) => rect(x - 5, -24, 10, 16)),
+  ].join(""),
+  roofs: [
+    roofPath(0, -60, 76, 26, 36, 6),
+    roofPath(0, -40, 92, 12, 70, 6),
+    ...SIDE_HALLS.map((x) => roofPath(x, -30, 32, 15, 14, 4)),
+    rect(-155, -8, 310, 8),
+  ].join(""),
+};
+
+// The mountain gate, standing on (0, 0): arched doorway and a (blank) name plaque.
+const GATE = {
+  ground: rect(-30, 0, 60, 18),
+  walls: rect(-22, -30, 44, 30),
+  door: "M-8 0V-12A8 8 0 0 1 8 -12V0Z",
+  plaque: rect(-8, -28, 16, 6),
+  roof: roofPath(0, -30, 32, 13, 16, 4),
+};
 
 /** `foreground={false}` leaves out the pine and rocks, for short banners. */
 export function Landscape({ className, foreground = true }: { className?: string; foreground?: boolean }) {
@@ -96,20 +145,35 @@ export function Landscape({ className, foreground = true }: { className?: string
         <path className="ls-bird" d="M962 314q5-5 10 0q5-5 10 0" />
       </g>
 
-      {/* Far ridge, with a distant pagoda */}
+      {/* Far ridge, with the Pagoda Forest */}
       <path
         className="ls-ridge-1"
         d="M0 520C90 500 160 470 240 468C320 466 360 500 430 492C500 484 540 440 610 436C680 432 720 470 790 474C860 478 900 445 970 432C1030 421 1070 432 1110 428C1160 424 1190 400 1240 392C1300 383 1340 410 1400 418C1470 428 1530 400 1600 392V900H0Z"
       />
-      <path d={PAGODA} className="ls-ridge-2" transform="translate(968 436) scale(0.42)" />
+      {STUPAS.map(([x, y, s, tiers]) => (
+        <path key={x} d={pagodaPath(tiers)} className="ls-ridge-2" transform={`translate(${x} ${y}) scale(${s})`} />
+      ))}
       <rect x="-60" y="420" width="1720" height="230" fill="url(#ls-mist)" className="mist-drift" />
 
-      {/* Middle ridge, with the pagoda on its peak */}
+      {/* Middle ridge, levelled at the top for the temple terrace */}
       <path
         className="ls-ridge-2"
-        d="M0 640C70 610 130 570 200 560C270 550 300 585 360 580C420 575 450 530 500 522C550 514 580 548 640 556C700 564 740 540 800 536C860 532 900 560 960 566C1020 572 1060 545 1110 520C1150 500 1180 468 1215 452C1240 441 1262 446 1278 462C1300 485 1330 520 1380 528C1440 538 1500 512 1600 500V900H0Z"
+        d="M0 640C70 610 130 570 200 560C270 550 300 585 360 580C420 575 450 530 500 522C550 514 580 548 640 556C700 564 740 540 800 536C860 532 900 560 960 566C1000 566 1020 548 1032 520C1040 492 1040 470 1046 460L1434 460C1444 470 1456 494 1476 512C1506 536 1540 515 1600 500V900H0Z"
       />
-      <path d={PAGODA} className="ls-ridge-3" transform="translate(1246 449)" />
+
+      {/* Shaolin Temple and its mountain gate */}
+      <g transform="translate(998 560) scale(1.2)">
+        <path d={GATE.ground} className="ls-ridge-2" />
+        <path d={GATE.walls} className="ls-wall" />
+        <path d={GATE.door} className="ls-door" />
+        <path d={GATE.plaque} className="ls-plaque" />
+        <path d={GATE.roof} className="ls-ridge-3" />
+      </g>
+      <g transform="translate(1240 460) scale(1.25)">
+        <path d={TEMPLE.walls} className="ls-wall" />
+        <path d={TEMPLE.doors} className="ls-door" />
+        <path d={TEMPLE.roofs} className="ls-ridge-3" />
+      </g>
       <rect x="-60" y="540" width="1720" height="230" fill="url(#ls-mist)" className="mist-drift-slow" />
 
       {/* Near ridge */}

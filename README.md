@@ -1,6 +1,6 @@
 # shaolin.com
 
-A two-page Next.js site: a home page (ink-wash mountain hero, welcome text, a daily quote, "Watch this space") and a contact page. Hosted on Vercel; every push to `main` deploys.
+A two-page Next.js site: a home page (ink-wash hero of Shaolin Temple in the mountains, welcome text, a daily quote, "Watch this space") and a contact page. Hosted on Vercel; every push to `main` deploys.
 
 ## Run it locally
 
