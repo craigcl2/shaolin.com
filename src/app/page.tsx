@@ -12,7 +12,7 @@ export default function Home() {
       {/* Hero: the landscape sits under the header. On large screens the
           text floats over it; on smaller screens it follows below. */}
       <section className="relative isolate -mt-19">
-        <div className="relative h-[44svh] min-h-72 max-h-[480px] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
+        <div className="relative h-[36svh] min-h-60 max-h-[480px] sm:h-[44svh] sm:min-h-72 lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
           <Landscape className="absolute inset-0 size-full" />
           {/* A wash behind the text column (large screens), and a fade into the page. */}
           <div
