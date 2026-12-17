@@ -12,7 +12,7 @@ export default function Home() {
       {/* Hero: the landscape sits under the header. On large screens the
           text floats over it; on smaller screens it follows below. */}
       <section className="relative isolate -mt-19">
-        <div className="relative h-[44svh] min-h-72 max-h-[480px] lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
+        <div className="relative h-[36svh] min-h-60 max-h-[480px] sm:h-[44svh] sm:min-h-72 lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
           <Landscape className="absolute inset-0 size-full" />
           {/* A wash behind the text column (large screens), and a fade into the page. */}
           <div
@@ -29,9 +29,10 @@ export default function Home() {
               <span className="mt-1 block text-6xl leading-none sm:text-7xl lg:text-8xl">shaolin.com</span>
             </h1>
             <p className="mt-6 text-base leading-7 text-foreground/80 sm:mt-7 sm:text-lg sm:leading-8">
-              Tradition says Chan Buddhism took root at Shaolin, at the foot of Song Mountain, where
-              Bodhidharma sat facing a wall for nine years. This site is a quiet place for that teaching and
-              for its old companion, the Tao – with one quote a day from the Chan masters and the Taoist
+              Shaolin means “young forest.” Tradition says that when Bodhidharma came to the temple there,
+              the monks turned him away, so he sat facing the wall of a nearby cave until they let him in.
+              The Chan he taught grew, over the centuries, into a blend of Buddhist and Taoist thought. This
+              site is a quiet place for both – with one quote a day from the Chan masters and the Taoist
               sages.
             </p>
             <p className="mt-3 text-base leading-7 text-foreground/80 sm:mt-4 sm:text-lg sm:leading-8">
