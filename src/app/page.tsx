@@ -29,10 +29,10 @@ export default function Home() {
               <span className="mt-1 block text-6xl leading-none sm:text-7xl lg:text-8xl">shaolin.com</span>
             </h1>
             <p className="mt-6 text-base leading-7 text-foreground/80 sm:mt-7 sm:text-lg sm:leading-8">
-              1500 years ago an Indian Prince named Bodhidharma traveled to China and took residency in a
-              Buddhist monastery near a young forest. There he began a new form of Buddhism – one that also
-              integrated elements of Taoism along with physical exercises – what came to be known as the
-              Order of Shaolin Chan.
+              1500 years ago an Indian Prince named Bodhidharma traveled to China, took residency in a
+              Buddhist monastery near a young forest. There he began a new form of Buddhism - one that also
+              integrated elements of Taoism along physical exercises - what came to be known as the Order of
+              Shaolin Chan.
             </p>
             <p className="mt-3 text-base leading-7 text-foreground/80 sm:mt-4 sm:text-lg sm:leading-8">
               This is just the beginning – more is on the way.
