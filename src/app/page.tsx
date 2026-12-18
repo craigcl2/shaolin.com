@@ -29,11 +29,10 @@ export default function Home() {
               <span className="mt-1 block text-6xl leading-none sm:text-7xl lg:text-8xl">shaolin.com</span>
             </h1>
             <p className="mt-6 text-base leading-7 text-foreground/80 sm:mt-7 sm:text-lg sm:leading-8">
-              Shaolin means “young forest.” Tradition says that when Bodhidharma came to the temple there,
-              the monks turned him away, so he sat facing the wall of a nearby cave until they let him in.
-              The Chan he taught grew, over the centuries, into a blend of Buddhist and Taoist thought. This
-              site is a quiet place for both – with one quote a day from the Chan masters and the Taoist
-              sages.
+              1500 years ago an Indian Prince named Bodhidharma traveled to China and took residency in a
+              Buddhist monastery near a young forest. There he began a new form of Buddhism – one that also
+              integrated elements of Taoism along with physical exercises – what came to be known as the
+              Order of Shaolin Chan.
             </p>
             <p className="mt-3 text-base leading-7 text-foreground/80 sm:mt-4 sm:text-lg sm:leading-8">
               This is just the beginning – more is on the way.
