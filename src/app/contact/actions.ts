@@ -4,7 +4,7 @@ import { getContactConfig } from "./config";
 import type { ContactField, ContactState } from "./state";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const THANKS = "Thank you – your message is on its way.";
+const THANKS = "Thank you – we’ve received your message.";
 const FAILED = "Sorry – your message couldn’t be sent just now. Please try again in a little while.";
 
 export async function sendMessage(_previous: ContactState, formData: FormData): Promise<ContactState> {
@@ -40,7 +40,7 @@ export async function sendMessage(_previous: ContactState, formData: FormData): 
     };
   }
 
-  // Hand the message to the email Worker (worker/index.js).
+  // Hand the message to the Worker that saves it (worker/index.js).
   try {
     const response = await fetch(config.url, {
       method: "POST",
@@ -56,11 +56,11 @@ export async function sendMessage(_previous: ContactState, formData: FormData): 
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) {
-      console.error(`Contact form: the email Worker answered ${response.status}`);
+      console.error(`Contact form: the contact Worker answered ${response.status}`);
       return { status: "error", message: FAILED, values };
     }
   } catch (error) {
-    console.error("Contact form: could not reach the email Worker", error);
+    console.error("Contact form: could not reach the contact Worker", error);
     return { status: "error", message: FAILED, values };
   }
 

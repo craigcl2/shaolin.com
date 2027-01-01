@@ -1,14 +1,12 @@
-// Emails shaolin.com contact-form messages through Cloudflare Email Routing.
+// Saves shaolin.com contact-form messages to a Cloudflare D1 database.
 //
 // Only the site's Server Action (src/app/contact/actions.ts) calls this: it
-// sends a shared token, and any request without it gets 401.
+// sends a shared token, and any request without it gets 401. It can only add
+// messages; nothing here reads them back. README.md says how to view them.
 //
-// Secrets (never in this repository):
-//   CONTACT_TO     the inbox; must be a verified destination address in Email Routing
+// Secret (never in this repository):
 //   CONTACT_TOKEN  shared with the site's CONTACT_WORKER_TOKEN on Vercel
-// CONTACT_FROM (wrangler.jsonc) is an address on shaolin.com.
-
-import { EmailMessage } from "cloudflare:email";
+// The DB binding is in wrangler.jsonc; the table is in migrations/.
 
 const LIMITS = { name: 100, email: 200, message: 5000 };
 const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
@@ -35,26 +33,18 @@ const worker = {
     if (!EMAIL.test(email) || email.length > LIMITS.email) return json({ error: "Invalid email." }, 400);
     if (!message || message.length > LIMITS.message) return json({ error: "Invalid message." }, 400);
 
-    if (!env.MAILER || !env.CONTACT_TO || !env.CONTACT_FROM) {
-      console.error("contact email is not configured");
+    if (!env.DB) {
+      console.error("contact database is not configured");
       return json({ error: "Not configured." }, 503);
     }
 
-    const text = `${message}\n\n– ${oneLine(name)} <${email}>\nSent from the contact form on shaolin.com, ${new Date().toUTCString()}\n`;
-    const raw = mime({
-      from: `shaolin.com website <${env.CONTACT_FROM}>`,
-      to: env.CONTACT_TO,
-      replyTo: email,
-      subject: `shaolin.com: message from ${oneLine(name)}`,
-      text,
-      domain: env.CONTACT_FROM.split("@")[1],
-    });
-
     try {
-      await env.MAILER.send(new EmailMessage(env.CONTACT_FROM, env.CONTACT_TO, raw));
+      await env.DB.prepare("INSERT INTO messages (name, email, message) VALUES (?, ?, ?)")
+        .bind(name, email, message)
+        .run();
     } catch (err) {
-      console.error("send failed", err && err.message);
-      return json({ error: "Send failed." }, 502);
+      console.error("save failed", err && err.message);
+      return json({ error: "Save failed." }, 500);
     }
     return json({ ok: true });
   },
@@ -74,38 +64,4 @@ function json(data, status = 200) {
     status,
     headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
-}
-
-// Strip line breaks so a value can't add email headers.
-function oneLine(s) {
-  return s.replace(/[\r\n]+/g, " ").slice(0, 100);
-}
-
-function b64(s) {
-  const bytes = new TextEncoder().encode(s);
-  let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin);
-}
-
-// RFC 2047 encoded header value, safe for any characters.
-function encodeHeader(s) {
-  return `=?UTF-8?B?${b64(s)}?=`;
-}
-
-function mime({ from, to, replyTo, subject, text, domain }) {
-  const body = b64(text).replace(/.{76}/g, "$&\r\n");
-  return [
-    `From: ${from}`,
-    `To: ${to}`,
-    `Reply-To: ${oneLine(replyTo)}`,
-    `Subject: ${encodeHeader(subject)}`,
-    `Date: ${new Date().toUTCString()}`,
-    `Message-ID: <${crypto.randomUUID()}@${domain}>`,
-    "MIME-Version: 1.0",
-    "Content-Type: text/plain; charset=utf-8",
-    "Content-Transfer-Encoding: base64",
-    "",
-    body,
-  ].join("\r\n");
 }

@@ -1,7 +1,7 @@
 // Contact form delivery: messages go to a small Cloudflare Worker
-// (worker/ in this repository), which emails them through Cloudflare Email
-// Routing. Set these in Vercel → Project → Settings → Environment Variables,
-// then redeploy:
+// (worker/ in this repository), which saves them in a Cloudflare D1 database.
+// Set these in Vercel → Project → Settings → Environment Variables, then
+// redeploy:
 //
 //   CONTACT_WORKER_URL    The Worker's address, e.g. https://shaolin-contact.<name>.workers.dev
 //   CONTACT_WORKER_TOKEN  Shared password; the same value as the Worker's CONTACT_TOKEN secret

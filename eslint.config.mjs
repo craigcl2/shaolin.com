@@ -12,7 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Local files from running the email Worker with wrangler.
+    // Local files from running the contact Worker with wrangler.
     "worker/.wrangler/**",
   ]),
 ]);
