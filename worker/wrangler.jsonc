@@ -1,11 +1,17 @@
 {
-  // The email-sending Worker for the shaolin.com contact form (see index.js).
+  // The Worker that saves shaolin.com contact-form messages (see index.js).
   "name": "shaolin-contact",
   "main": "index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  // Sends through Email Routing. The recipient is the CONTACT_TO secret.
-  "send_email": [{ "name": "MAILER" }],
-  "vars": { "CONTACT_FROM": "website@shaolin.com" },
+  // The messages table is created by migrations/. The database_id is an
+  // identifier, not a secret.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shaolin-contact",
+      "database_id": "627118cf-f31c-4edf-9bf9-a49999e5cb50"
+    }
+  ],
   "observability": { "enabled": true }
 }
